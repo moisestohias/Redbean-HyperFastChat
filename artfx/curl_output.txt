@@ -1,0 +1,332 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0<div id="message-1"
+    class="message-container flex flex-col gap-2 mb-4 items-end"
+    data-msg-index="1" data-sender="user">
+    <div id="message-bubble-1"
+        class="max-w-[80%]  bg-zinc-800 text-white rounded-t-2xl rounded-bl-2xl shadow-md  p-2">
+        
+        <p class="text-sm leading-relaxed whitespace-pre-wrap" _="on load renderMessage(me)">Hello</p>
+        
+
+        
+        <div class="mt-3 flex flex-wrap gap-2">
+            
+        </div>
+        
+    </div>
+
+    <!-- Edit Mode (Initially Hidden) -->
+    <div id="edit-container-1"
+        class="hidden w-full max-w-[80%] self-end">
+        <textarea id="edit-textarea-1"
+            class="w-full bg-zinc-800 text-white text-sm p-3 rounded-xl border border-blue-500 outline-none resize-none min-h-[100px]"
+            data-original="Hello">Hello</textarea>
+        <div class="flex gap-2 mt-2 justify-end">
+            <button class="px-3 py-1 text-sm bg-zinc-700 hover:bg-zinc-600 text-gray-300 rounded-lg transition-colors"
+                _="on click
+                    add .hidden to #edit-container-1
+                    remove .hidden from #message-bubble-1
+                    remove .hidden from <.message-actions/> in #message-1">Cancel</button>
+            <button class="px-3 py-1 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors"
+                hx-patch="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1/message/1" hx-ext="json-enc"
+                hx-vals='js:{"content": document.getElementById("edit-textarea-1").value}'
+                hx-target="#new-messages" hx-swap="innerHTML">Save</button>
+        </div>
+    </div>
+
+    <!-- Message Actions -->
+    <div class="message-actions flex-row-reverse">
+        
+        <button class="action-btn" title="Edit" _="on click
+            add .hidden to #message-bubble-1
+            add .hidden to my parentElement
+            remove .hidden from #edit-container-1
+            focus() on #edit-textarea-1">✏️</button>
+        <button class="action-btn" title="Copy" data-message="Hello"
+            _="on click copyMessage(me, my.getAttribute('data-message'))">📋</button>
+        
+    </div>
+
+    <!-- <span class="text-[10px] text-gray-500 px-1">Just now</span> -->
+</div><!-- Streaming Bot Response Container -->
+<!-- Uses native EventSource for reliable streaming with Markdown rendering -->
+<div id="message-2" class="message-container flex flex-col gap-2 mb-4 items-start"
+    data-msg-index="2" data-sender="bot">
+
+    <div id="message-bubble-2"
+        class="max-w-[80%] bg-zinc-900 text-zinc-100 rounded-t-2xl rounded-br-2xl p-2">
+        <!-- Streaming content target -->
+        <div id="stream-content-e19a7322" class="text-sm leading-relaxed markdown-content">
+            <span class="stream-cursor animate-pulse text-blue-400">▋</span>
+        </div>
+    </div>
+
+    <!-- Edit Mode (Initially Hidden) -->
+    <div id="edit-container-2" class="hidden w-full max-w-[80%] self-start">
+        <textarea id="edit-textarea-2"
+            class="w-full bg-zinc-800 text-white text-sm p-3 rounded-xl border border-blue-500 outline-none resize-none min-h-[100px]"></textarea>
+        <div class="flex gap-2 mt-2 justify-start">
+            <button class="px-3 py-1 text-sm bg-zinc-700 hover:bg-zinc-600 text-gray-300 rounded-lg transition-colors"
+                _="on click
+                    add .hidden to #edit-container-2
+                    remove .hidden from #message-bubble-2
+                    remove .hidden from <.message-actions/> in #message-2">Cancel</button>
+            <button class="px-3 py-1 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-colors"
+                hx-patch="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1/message/2" hx-ext="json-enc"
+                hx-vals='js:{"content": document.getElementById("edit-textarea-2").value}'
+                hx-target="#new-messages" hx-swap="innerHTML">Save</button>
+        </div>
+    </div>
+
+    <!-- Action buttons - shown when streaming completes -->
+    <div id="stream-actions-e19a7322" class="message-actions hidden"></div>
+</div>
+
+<script>
+    (function () {
+        const streamId = "e19a7322";
+        const convId = "a127cc43-19c7-4d49-8a49-be3cf8ae62c1";
+        const contentEl = document.getElementById('stream-content-' + streamId);
+        const actionsEl = document.getElementById('stream-actions-' + streamId);
+
+        if (!contentEl) return;
+
+        // Track accumulated raw content - initialized from server-side state
+        let rawAccumulated = "";
+
+    // Create EventSource connection for SSE streaming
+    const eventSource = new EventSource('/chat/' + convId + '/bot-stream');
+
+    // Helper to update UI with rendered content and maintain cursor
+    const updateUI = (text) => {
+        contentEl.textContent = text;
+        if (window.renderMessageStreaming) {
+            window.renderMessageStreaming(contentEl);
+        }
+
+        const cursor = document.createElement('span');
+        cursor.className = 'stream-cursor animate-pulse text-blue-400';
+        // cursor.textContent = '▋';
+        contentEl.appendChild(cursor);
+
+        const chatMessages = document.getElementById('chat-messages');
+        if (chatMessages) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    };
+
+    // Initial render if resuming
+    if (rawAccumulated) {
+        updateUI(rawAccumulated);
+    }
+
+    // Handle token events - each event contains the full accumulated text so far
+    eventSource.addEventListener('token', function (evt) {
+        try {
+            rawAccumulated = JSON.parse(evt.data);
+        } catch (e) {
+            rawAccumulated = evt.data;
+        }
+        updateUI(rawAccumulated);
+    });
+
+    // Handle done event - streaming complete
+    eventSource.addEventListener('done', function (evt) {
+        eventSource.close();
+
+        let data;
+        try {
+            data = JSON.parse(evt.data);
+        } catch (e) {
+            console.error("Failed to parse done event data", e);
+            return;
+        }
+
+        // Final full render with all features
+        contentEl.textContent = rawAccumulated;
+        if (window.renderMessage) {
+            window.renderMessage(contentEl);
+        }
+
+        // Populate edit textarea with exact content from server
+        const editTextarea = document.getElementById('edit-textarea-' + data.msg_index);
+        if (editTextarea) {
+            editTextarea.value = data.content;
+        }
+
+        // Render action buttons using the client-side renderer
+        if (window.renderBotActions) {
+            window.renderBotActions(actionsEl, data.conversation_id, data.msg_index, data.content);
+        }
+
+        actionsEl.classList.remove('hidden');
+
+        const chatMessages = document.getElementById('chat-messages');
+        if (chatMessages) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    });
+
+    // Handle errors
+    eventSource.addEventListener('error', function (evt) {
+        eventSource.close();
+        console.error('SSE Error:', evt);
+    });
+    }) ();
+</script><div id="sidebar-list" hx-swap-oob="afterbegin"><div id="side-item-a127cc43-19c7-4d49-8a49-be3cf8ae62c1"
+    class="group relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 bg-zinc-900 bg-zinc-800 text-white">
+
+    <!-- Title Area (View/Edit) -->
+    <div class="flex-1 min-w-0 relative">
+        <!-- View Mode: Title Button -->
+        <button id="title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1" hx-get="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1/history" hx-target="#new-messages"
+            hx-swap="innerHTML" hx-push-url="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1"
+            class="w-full text-left text-sm truncate pr-6 focus:outline-none" _="on click
+                   remove .bg-zinc-800 .text-white from .group
+                   add .bg-zinc-800 .text-white to my parentElement.parentElement">
+            Hello
+        </button>
+
+        <!-- Edit Mode: Inline Input -->
+        <input type="text" name="title" id="rename-input-a127cc43-19c7-4d49-8a49-be3cf8ae62c1" value="Hello"
+            class="hidden w-full bg-zinc-800 text-sm text-white px-2 py-0.5 rounded border border-blue-500 outline-none"
+            hx-patch="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1/rename" hx-trigger="keyup[key=='Enter']" hx-target="#title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1"
+            hx-swap="innerHTML" hx-ext="json-enc" _="on keyup[key=='Escape'] or blur
+                 if not #title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1.classList.contains('hidden') halt end
+                 add .hidden to me
+                 remove .hidden from #title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1
+               on htmx:afterRequest
+                 add .hidden to me
+                 remove .hidden from #title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1
+                 set #title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1.innerHTML to my value">
+    </div>
+
+    <!-- Context Menu Trigger (...) -->
+    <div class="context-trigger-container absolute right-2 opacity-0 group-hover:opacity-100 transition-opacity z-50" _="on menuOpened add .opacity-100 .pointer-events-auto to me
+            on menuClosed remove .opacity-100 .pointer-events-auto from me">
+        <button class="p-1 hover:bg-zinc-700 rounded-md text-gray-400 hover:text-white" _="on click
+                 toggle .hidden on next .context-menu
+                 if (next .context-menu).classList.contains('hidden')
+                   send menuClosed to my parentElement
+                 else
+                   send menuOpened to my parentElement
+                 end
+                 halt">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM18 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+        </button>
+
+        <!-- Context Menu Dropdown -->
+        <div class="context-menu hidden absolute right-0 mt-2 w-32 bg-zinc-900 border border-gray-700 rounded-lg shadow-xl overflow-hidden"
+            _="on click elsewhere
+                 add .hidden to me
+                 send menuClosed to my parentElement">
+            <button hx-delete="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1" hx-target="#side-item-a127cc43-19c7-4d49-8a49-be3cf8ae62c1" hx-swap="outerHTML"
+                class="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-red-400/10 transition-colors">
+                Delete
+            </button>
+            <button class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-zinc-700 transition-colors" _="on click
+                   add .hidden to #title-btn-a127cc43-19c7-4d49-8a49-be3cf8ae62c1
+                   remove .hidden from #rename-input-a127cc43-19c7-4d49-8a49-be3cf8ae62c1
+                   focus() on #rename-input-a127cc43-19c7-4d49-8a49-be3cf8ae62c1
+                   add .hidden to my parentElement
+                   send menuClosed to my parentElement.parentElement">
+                Rename
+            </button>
+            <button
+                class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-zinc-700 transition-colors rounded">Pin</button>
+            <button
+                class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-zinc-700 transition-colors rounded">Archive</button>
+        </div>
+    </div>
+</div></div><div id="chat-form-container" hx-swap-oob="innerHTML"><form id="chatForm" hx-post="/chat/a127cc43-19c7-4d49-8a49-be3cf8ae62c1/send-message" hx-trigger="submit" hx-target="#new-messages"
+    hx-swap="beforeend" class="relative bg-zinc-800 rounded-3xl shadow-lg border-t" _="on htmx:afterRequest 
+      set #messageInput.value to '' 
+      set #messageInput.style.height to 'auto'
+      set #fileInput.value to ''
+      set #filePreview.innerHTML to ''">
+
+    <!-- File Preview Area -->
+    <div id="filePreview" class="px-2 pt-2 flex flex-wrap gap-2"></div>
+
+    <div class="flex items-end gap-2 p-2">
+        <!-- Hidden selected model and provider -->
+        <input type="hidden" id="selected-provider-input" name="provider" value="groq">
+        <input type="hidden" id="selected-model-input" name="model" value="llama-3.3-70b-ve100 15959  100 15946  100    13   713k    595 --:--:-- --:--:-- --:--:--  742k
+rsatile">
+
+        <!-- Attach Button -->
+        <button type="button"
+            class="flex-shrink-0 w-10 h-10 rounded-full bg-zinc-700 hover:bg-zinc-600 text-white flex items-center justify-center transition-colors"
+            onclick="document.getElementById('fileInput').click()">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+        </button>
+
+
+        <!-- Auto-expanding Textarea -->
+        <textarea id="messageInput" name="message" placeholder="Ask anything..." rows="1"
+            class="flex-1 bg-transparent text-white placeholder-gray-500 resize-none outline-none py-2.5 px-2 max-h-48 overflow-y-auto"
+            style="height: auto;" _="on input 
+         set my.style.height to 'auto' 
+         set my.style.height to my.scrollHeight + 'px'
+         on keydown if event.key is 'Enter' and not event.shiftKey
+           halt the event
+           trigger submit on #chatForm
+         end"></textarea>
+
+        <!-- Send Button -->
+        <button type="submit"
+            class="flex-shrink-0 w-10 h-10 rounded-full bg-zinc-600 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="fileInput" name="files" accept="image/*,.pdf" class="hidden" multiple>
+
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            let files = Array.from(e.target.files);
+            const preview = document.getElementById('filePreview');
+            preview.innerHTML = '';
+
+            files.forEach((file) => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function (event) {
+                        const container = document.createElement('div');
+                        container.className = "relative inline-block";
+                        container.innerHTML = `
+              <img src="${event.target.result}" class="max-h-32 rounded-lg" alt="Preview">
+              <button type="button"
+                      class="absolute top-1 right-1 bg-zinc-900 bg-opacity-70 hover:bg-opacity-90 text-white rounded-full w-6 h-6 flex items-center justify-center"> ✕ </button> `;
+
+                        // Remove specific file by identity, not index
+                        container.querySelector("button").onclick = () => {
+                            files = files.filter(f => f !== file);   // remove that file
+                            const dt = new DataTransfer();
+                            files.forEach(f => dt.items.add(f));
+                            document.getElementById('fileInput').files = dt.files;
+                            container.remove();
+                        };
+
+                        preview.appendChild(container);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    const div = document.createElement('div');
+                    div.className = "text-gray-300 bg-zinc-700 px-2 py-1 rounded-lg flex items-center gap-2";
+                    div.textContent = file.name;
+                    preview.appendChild(div);
+                }
+            });
+        });
+    </script>
+</form></div>

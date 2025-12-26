@@ -1,0 +1,216 @@
+/* Global Reset */
+html,
+body {
+    overflow: hidden;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Custom Scrollbar Utility */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+/* Markdown Styles */
+.markdown-content {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+}
+
+.markdown-content p {
+    margin-bottom: 0.75rem;
+}
+
+.markdown-content p:last-child {
+    margin-bottom: 0;
+}
+
+.markdown-content ul {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.markdown-content ol {
+    list-style-type: decimal;
+    padding-left: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.markdown-content strong {
+    font-weight: bold;
+}
+
+.markdown-content em {
+    font-style: italic;
+}
+
+.markdown-content code {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+    font-family: monospace;
+}
+
+/* Code Block & LaTeX Display Overflow Handling */
+.code-block-container {
+    position: relative;
+    margin-bottom: 0.75rem;
+}
+
+.markdown-content pre,
+.katex-display {
+    background-color: #282c34;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-bottom: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: #374151 transparent;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.85rem;
+}
+
+.code-block-container pre {
+    margin-bottom: 0;
+}
+
+.copy-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.375rem;
+    color: #9ca3af;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    backdrop-filter: blur(4px);
+    z-index: 10;
+}
+
+.copy-button:hover {
+    background: rgba(55, 65, 81, 0.9);
+    color: white;
+}
+
+.copy-button svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.markdown-content pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+/* Message Actions Icons */
+.message-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0 0.25rem;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.message-actions:hover {
+    opacity: 1;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.2rem;
+    border-radius: 0.375rem;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+/* Ensure KaTeX doesn't push width */
+.katex-display>.katex {
+    white-space: normal;
+}
+
+/* Sidebar Specifics */
+.sidebar-w-expanded {
+    width: 260px;
+}
+
+.sidebar-w-collapsed {
+    width: 0;
+}
+
+#sidebar {
+    background-color: #0d0d0d;
+}
+
+#sidebar-content {
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* Context Menu */
+.context-menu {
+    animation: fadeInScale 0.15s ease-out;
+    transform-origin: top right;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Cursor for sidebar items */
+.cursor-context-menu {
+    cursor: default;
+}

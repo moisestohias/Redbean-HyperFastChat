@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chat UI{% endblock %}</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>µ</text></svg>" type="image/svg+xml">
+
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10/dist/ext/sse.js"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10/dist/ext/json-enc.js"></script>
+    <script src="https://unpkg.com/hyperscript.org@0.9.12"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Syntax Highlighting -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- LaTeX Rendering (KaTeX) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/render.js"></script>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="bg-zinc-900 h-full flex overflow-hidden">
+    <!-- Sidebar -->
+    <div id="sidebar-container" hx-get="/sidebar?current_id={{ conversation_id }}" hx-trigger="load" hx-target="this"
+        hx-swap="outerHTML">
+        <div class="sidebar-w-expanded h-screen bg-[#0d0d0d] animate-pulse"></div>
+    </div>
+
+    <!-- Toggle Button (Persistent) -->
+    <button id="sidebar-toggle"
+        class="fixed top-4 left-4 z-50 p-2 rounded-lg bg-zinc-800/50 backdrop-blur-md text-gray-400 hover:text-white border border-gray-700 hover:border-gray-500 transition-all shadow-lg"
+        _="on click 
+               if #sidebar.classList.contains('sidebar-w-collapsed')
+                 remove .sidebar-w-collapsed from #sidebar then add .sidebar-w-expanded to #sidebar
+                 send expanded to #sidebar-content
+                 set localStorage.sidebarStatus to 'expanded'
+               else
+                 remove .sidebar-w-expanded from #sidebar then add .sidebar-w-collapsed to #sidebar
+                 send collapsed to #sidebar-content
+                 set localStorage.sidebarStatus to 'collapsed'">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+
+</html>

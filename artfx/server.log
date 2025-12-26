@@ -1,0 +1,45 @@
+I2025-12-26T18:37:25.061873:tool/net/redbean.c:7052:app:471682] (srvr) listen http://127.0.0.1:8080
+I2025-12-26T18:37:25+000047:tool/net/redbean.c:7052:app:471682] (srvr) listen http://10.11.112.115:8080
+V2025-12-26T18:37:25+000082:tool/net/redbean.c:2085:app:471682] (ssl) could not find non-CA SSL certificate key pair with -addext keyUsage=digitalSignature -addext extendedKeyUsage=serverAuth
+V2025-12-26T18:37:25+000004:tool/net/redbean.c:2088:app:471682] (ssl) could not find CA key signing key pair with -addext keyUsage=keyCertSign
+V2025-12-26T18:37:25+000002:tool/net/redbean.c:2090:app:471682] (ssl) generating self-signed ssl certificates
+V2025-12-26T18:37:25+009661:tool/net/redbean.c:687:app:471682] (ssl) using EC certificate "CN=Dell.local" for HTTPS server
+V2025-12-26T18:37:25+029229:tool/net/redbean.c:687:app:471682] (ssl) using RSA certificate "CN=Dell.local" for HTTPS server
+V2025-12-26T18:37:26.807970:tool/net/redbean.c:6759:app:471682] (srvr) accept 127.0.0.1:54978 via 127.0.0.1:8080
+I2025-12-26T18:37:26+000482:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/chat/29bfde3a-2c1f-47a3-93e0-d71b1bb3997a "http://localhost:8080/chat/fb52aef3-a593-487e-9318-992d09670274" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:37:26+012756:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:37:26+022792:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/.well-known/appspecific/com.chrome.devtools.json "" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+E2025-12-26T18:37:26+000069:tool/net/redbean.c:2641:app:471710] (srvr) server error: 404 Not Found
+V2025-12-26T18:37:26+000006:tool/net/redbean.c:6343:app:471710] (rsp) 404 Not Found
+I2025-12-26T18:37:27.140993:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/sidebar?current_id=29bfde3a-2c1f-47a3-93e0-d71b1bb3997a "http://localhost:8080/chat/29bfde3a-2c1f-47a3-93e0-d71b1bb3997a" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:37:27+002312:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:37:29.797514:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 POST http://localhost:8080/chat/29bfde3a-2c1f-47a3-93e0-d71b1bb3997a/send-message "http://localhost:8080/chat/29bfde3a-2c1f-47a3-93e0-d71b1bb3997a" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+E2025-12-26T18:37:29+000477:tool/net/redbean.c:2641:app:471710] (srvr) server error: 404 Not Found
+V2025-12-26T18:37:29+000008:tool/net/redbean.c:6343:app:471710] (rsp) 404 Not Found
+V2025-12-26T18:37:36.645173:tool/net/redbean.c:6759:app:471682] (srvr) accept 127.0.0.1:56792 via 127.0.0.1:8080
+I2025-12-26T18:37:36+000416:tool/net/redbean.c:6112:app:471848] (req) received 127.0.0.1:56792 HTTP11 POST http://127.0.0.1:8080/chat/new/send-message "" "curl/8.5.0"
+V2025-12-26T18:37:36+018466:tool/net/redbean.c:6343:app:471848] (rsp) 200 OK
+V2025-12-26T18:37:37.675149:tool/net/redbean.c:6759:app:471682] (srvr) accept 127.0.0.1:56804 via 127.0.0.1:8080
+I2025-12-26T18:37:37+000320:tool/net/redbean.c:6112:app:471876] (req) received 127.0.0.1:56804 HTTP11 GET http://127.0.0.1:8080/chat/ab120875-175a-4cff-a9ed-bbeee318e3a5/bot-stream "" "curl/8.5.0"
+V2025-12-26T18:37:37+000056:tool/net/redbean.c:6343:app:471876] (rsp) 200 OK
+V2025-12-26T18:37:37+022886:./tool/net/fetch.inc:309:app:471876] (ftch) shaken api.groq.com:443 ECDHE-ECDSA-AES128-GCM-SHA256 TLSv1.2
+V2025-12-26T18:37:37+223446:./tool/net/fetch.inc:473:app:471876] (ftch) completed POST HTTP11 200 https://api.groq.com/openai/v1/chat/completions "cloudflare"
+I2025-12-26T18:38:07.187274:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/ "http://localhost:8080/chat/29bfde3a-2c1f-47a3-93e0-d71b1bb3997a" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:07+012271:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:38:07+035041:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/.well-known/appspecific/com.chrome.devtools.json "" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+E2025-12-26T18:38:07+000052:tool/net/redbean.c:2641:app:471710] (srvr) server error: 404 Not Found
+V2025-12-26T18:38:07+000006:tool/net/redbean.c:6343:app:471710] (rsp) 404 Not Found
+I2025-12-26T18:38:07+177206:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/sidebar?current_id=new "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:07+004374:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:38:09.177680:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 POST http://localhost:8080/chat/new/send-message "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:09+017742:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:38:09+057632:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/chat/585ffad0-df85-4b81-9cea-6fc3c0bb4bf1/bot-stream "http://localhost:8080/chat/585ffad0-df85-4b81-9cea-6fc3c0bb4bf1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:09+000035:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+V2025-12-26T18:38:09+022559:./tool/net/fetch.inc:309:app:471710] (ftch) shaken api.groq.com:443 ECDHE-ECDSA-AES128-GCM-SHA256 TLSv1.2
+V2025-12-26T18:38:09+397391:./tool/net/fetch.inc:473:app:471710] (ftch) completed POST HTTP11 200 https://api.groq.com/openai/v1/chat/completions "cloudflare"
+I2025-12-26T18:38:14.245425:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/chat/ab120875-175a-4cff-a9ed-bbeee318e3a5/history "http://localhost:8080/chat/585ffad0-df85-4b81-9cea-6fc3c0bb4bf1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:14+014488:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:38:15.309140:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/chat/585ffad0-df85-4b81-9cea-6fc3c0bb4bf1/history "http://localhost:8080/chat/ab120875-175a-4cff-a9ed-bbeee318e3a5" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:15+016320:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK
+I2025-12-26T18:38:15+663410:tool/net/redbean.c:6112:app:471710] (req) received 127.0.0.1:54978 HTTP11 GET http://localhost:8080/chat/ab120875-175a-4cff-a9ed-bbeee318e3a5/history "http://localhost:8080/chat/585ffad0-df85-4b81-9cea-6fc3c0bb4bf1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+V2025-12-26T18:38:16.004681:tool/net/redbean.c:6343:app:471710] (rsp) 200 OK

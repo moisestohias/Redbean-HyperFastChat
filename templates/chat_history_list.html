@@ -1,0 +1,18 @@
+{% if history %}
+{% for msg in history %}
+{% if loop.last and msg.role == 'assistant' and msg.status == 'streaming' %}
+{# If the last message was interrupted during streaming, auto-resume #}
+{% set message = msg.content %}
+{% set msg_index = loop.index0 %}
+{% set conversation_id = conversation_id %}
+{% include "chat_stream.html" %}
+{% else %}
+{% set sender = (msg.role == 'user' and 'user' or 'bot') %}
+{% set message = msg.content %}
+{% set files = msg.files or {} %}
+{% set msg_index = loop.index0 %}
+{% set conversation_id = conversation_id %}
+{% include "chat_response.html" %}
+{% endif %}
+{% endfor %}
+{% endif %}

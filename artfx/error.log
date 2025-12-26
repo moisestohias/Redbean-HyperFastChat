@@ -1,0 +1,7 @@
+I2025-12-26T18:03:30.257839:tool/net/redbean.c:7052:app:465107] (srvr) listen http://127.0.0.1:8080
+I2025-12-26T18:03:30+000048:tool/net/redbean.c:7052:app:465107] (srvr) listen http://10.11.112.115:8080
+V2025-12-26T18:03:30+000051:tool/net/redbean.c:2085:app:465107] (ssl) could not find non-CA SSL certificate key pair with -addext keyUsage=digitalSignature -addext extendedKeyUsage=serverAuth
+V2025-12-26T18:03:30+000006:tool/net/redbean.c:2088:app:465107] (ssl) could not find CA key signing key pair with -addext keyUsage=keyCertSign
+V2025-12-26T18:03:30+000005:tool/net/redbean.c:2090:app:465107] (ssl) generating self-signed ssl certificates
+V2025-12-26T18:03:30+007519:tool/net/redbean.c:687:app:465107] (ssl) using EC certificate "CN=Dell.local" for HTTPS server
+V2025-12-26T18:03:30+018876:tool/net/redbean.c:687:app:465107] (ssl) using RSA certificate "CN=Dell.local" for HTTPS server
